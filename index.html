@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabialà — Ristorante Pizzeria Griglieria, Cappella Maggiore</title>
+<meta name="description" content="Tabialà: pizzeria a forno legna, griglieria e cucina tipica veneta a Cappella Maggiore (TV). Dal 2004 in un'ex stalla ristrutturata.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141310;
+    --paper:#FAF8F3;
+    --ember:#FF3B1A;
+    --warm-grey:#8C8578;
+    --grey-on-dark:#C9C3B6;
+    --line:#26241E;
+    --line-soft:#E7E2D6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .mono{font-family:'Space Mono', monospace;}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ===== Spine (signature element) ===== */
+  .spine{
+    position:fixed;
+    left:0; top:0; bottom:0;
+    width:26px;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    mix-blend-mode:difference;
+  }
+  .spine span{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.28em;
+    color:var(--paper);
+    white-space:nowrap;
+  }
+  @media (max-width:768px){ .spine{display:none;} }
+
+  /* ===== Nav ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:22px 32px 22px 58px;
+    display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(to bottom, rgba(250,248,243,.96), rgba(250,248,243,0));
+    backdrop-filter:blur(2px);
+  }
+  @media (max-width:768px){ header{padding:18px 20px;} }
+  .logo{font-weight:900; font-size:20px; letter-spacing:-0.01em;}
+  .logo em{color:var(--ember); font-style:normal;}
+  nav ul{display:flex; gap:34px; list-style:none;}
+  nav a{font-size:13px; font-weight:400; letter-spacing:.03em; font-family:'Space Mono',monospace;
+    position:relative; padding-bottom:3px;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .25s ease;}
+  nav a:hover::after{width:100%;}
+  .nav-phone{display:flex; align-items:center; gap:10px;}
+  .nav-phone a{font-family:'Space Mono',monospace; font-size:13px; border:1px solid var(--ink); padding:9px 16px; border-radius:100px; transition:background .2s ease, color .2s ease;}
+  .nav-phone a:hover{background:var(--ink); color:var(--paper);}
+  @media (max-width:900px){ nav ul{display:none;} }
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:140px 32px 64px 58px;
+    position:relative;
+  }
+  @media (max-width:768px){ .hero{padding:120px 20px 48px 20px;} }
+  .hero-eyebrow{
+    font-family:'Space Mono', monospace; font-size:12.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--warm-grey); margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ember);flex:none;}
+  h1.hero-title{
+    font-weight:900;
+    font-size:clamp(52px, 10.5vw, 154px);
+    line-height:.86;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+  }
+  h1.hero-title .light{font-weight:300; text-transform:none; font-style:italic; display:block; font-size:.34em; letter-spacing:0; margin-top:.15em; color:var(--ink);}
+  .hero-bottom{
+    margin-top:48px; display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap;
+  }
+  .hero-desc{max-width:380px; font-weight:300; font-size:17px; line-height:1.55; color:#3A3730;}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace; font-size:13px; letter-spacing:.02em;
+    padding:16px 26px; border-radius:100px; border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:background .25s ease, color .25s ease, transform .2s ease;
+  }
+  .btn.solid{background:var(--ink); color:var(--paper);}
+  .btn.solid:hover{background:var(--ember); border-color:var(--ember); transform:translateY(-2px);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute; right:32px; bottom:64px;
+    writing-mode:vertical-rl; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em;
+    color:var(--warm-grey); display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue::after{content:'';width:1px;height:46px;background:var(--warm-grey); display:block;}
+  @media (max-width:768px){ .scroll-cue{display:none;} }
+
+  /* ===== Section generic ===== */
+  section{position:relative; padding:120px 32px 120px 58px;}
+  @media (max-width:768px){ section{padding:90px 20px;} }
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:56px; flex-wrap:wrap;}
+  .eyebrow{font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--warm-grey);}
+  h2.section-title{font-weight:900; font-size:clamp(34px,5vw,64px); letter-spacing:-.02em; line-height:1; text-transform:uppercase; margin-top:10px;}
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ===== Slider ===== */
+  .slider-section{padding-left:0; padding-right:0; background:var(--ink); color:var(--paper); overflow:hidden;}
+  .slider-section .section-head{padding:0 32px 0 58px;}
+  @media (max-width:768px){ .slider-section .section-head{padding:0 20px;} }
+  .slider-section .eyebrow{color:var(--grey-on-dark);}
+  .slider{position:relative; width:100%; height:78vh; min-height:420px; margin-top:48px;}
+  .slide{
+    position:absolute; inset:0; opacity:0; transition:opacity 1s ease;
+  }
+  .slide.active{opacity:1; z-index:2;}
+  .slide img{width:100%; height:100%; object-fit:cover; filter:saturate(1.02) contrast(1.03);}
+  .slide-overlay{position:absolute; left:0; right:0; bottom:0; padding:32px 58px; display:flex; justify-content:space-between; align-items:flex-end;
+    background:linear-gradient(to top, rgba(20,19,16,.75), rgba(20,19,16,0) 60%);}
+  @media (max-width:768px){ .slide-overlay{padding:20px;} }
+  .slide-caption{font-family:'Space Mono',monospace; font-size:13px; letter-spacing:.04em;}
+  .slide-caption .num{color:var(--ember); margin-right:10px;}
+  .slider-controls{display:flex; align-items:center; gap:18px; padding:22px 58px 0; justify-content:space-between;}
+  @media (max-width:768px){ .slider-controls{padding:18px 20px 0;} }
+  .slider-arrows{display:flex; gap:10px;}
+  .arrow-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid rgba(250,248,243,.35);
+    display:flex; align-items:center; justify-content:center; color:var(--paper);
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .arrow-btn:hover{background:var(--ember); border-color:var(--ember);}
+  .slider-dots{display:flex; gap:9px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:rgba(250,248,243,.3); cursor:pointer; transition:background .2s ease, width .3s ease;}
+  .dot.active{background:var(--ember); width:22px; border-radius:4px;}
+
+  /* ===== Story ===== */
+  .story-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:80px; align-items:center;}
+  @media (max-width:900px){ .story-grid{grid-template-columns:1fr; gap:44px;} }
+  .story-lead{font-weight:900; font-size:clamp(24px,2.6vw,32px); line-height:1.28; letter-spacing:-.01em; margin-bottom:26px;}
+  .story-body{font-weight:300; font-size:17px; line-height:1.7; color:#3A3730; max-width:480px;}
+  .story-body strong{font-weight:700; color:var(--ink);}
+  .story-stats{display:flex; gap:44px; margin-top:44px;}
+  .stat-num{font-family:'Space Mono',monospace; font-weight:700; font-size:34px; color:var(--ember);}
+  .stat-label{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--warm-grey); margin-top:6px;}
+  .story-img{position:relative; aspect-ratio:4/5; overflow:hidden; border-radius:2px;}
+  .story-img img{width:100%; height:100%; object-fit:cover;}
+  .story-img-tag{position:absolute; top:18px; left:18px; background:var(--paper); font-family:'Space Mono',monospace; font-size:11px; padding:6px 12px; letter-spacing:.05em;}
+
+  /* ===== Menu ===== */
+  .menu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);}
+  @media (max-width:860px){ .menu-grid{grid-template-columns:1fr;} }
+  .menu-col{background:var(--paper); padding:44px 36px;}
+  .menu-col-title{font-weight:900; font-size:22px; text-transform:uppercase; letter-spacing:-.01em; margin-bottom:6px;}
+  .menu-col-sub{font-family:'Space Mono',monospace; font-size:11px; color:var(--warm-grey); letter-spacing:.08em; margin-bottom:30px; text-transform:uppercase;}
+  .menu-item{display:flex; justify-content:space-between; gap:14px; padding:15px 0; border-bottom:1px solid var(--line-soft); font-weight:300; font-size:15.5px;}
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item .price{font-family:'Space Mono',monospace; font-weight:700; font-size:14px; white-space:nowrap;}
+  .menu-note{font-family:'Space Mono',monospace; font-size:11.5px; color:var(--warm-grey); margin-top:26px; line-height:1.6;}
+
+  /* ===== Events (dark) ===== */
+  .events{background:var(--ink); color:var(--paper);}
+  .events .eyebrow{color:var(--grey-on-dark);}
+  .events-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  @media (max-width:900px){ .events-grid{grid-template-columns:1fr; gap:40px;} }
+  .events-lead{font-weight:900; font-size:clamp(28px,3.4vw,42px); line-height:1.15; letter-spacing:-.01em;}
+  .events-lead .light{font-weight:300; font-style:italic; color:var(--grey-on-dark);}
+  .events-list{display:flex; flex-direction:column; gap:0; margin-top:12px;}
+  .events-list .li{display:flex; gap:18px; padding:20px 0; border-bottom:1px solid rgba(250,248,243,.14); align-items:baseline;}
+  .events-list .li:first-child{border-top:1px solid rgba(250,248,243,.14);}
+  .events-list .tag{font-family:'Space Mono',monospace; font-size:11px; color:var(--ember); flex:none; width:96px;}
+  .events-list .txt{font-weight:300; font-size:16px; color:var(--paper);}
+
+  /* ===== Reviews ===== */
+  .reviews-top{display:flex; align-items:flex-end; gap:36px; margin-bottom:60px; flex-wrap:wrap;}
+  .rating-big{font-family:'Space Mono',monospace; font-weight:700; font-size:90px; line-height:.8; color:var(--ember);}
+  .rating-meta{font-weight:300; font-size:15px; color:var(--warm-grey); max-width:220px; line-height:1.5;}
+  .reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:900px){ .reviews-grid{grid-template-columns:1fr;} }
+  .review-card{border-top:1px solid var(--line-soft); padding-top:22px;}
+  .review-quote{font-weight:300; font-size:16.5px; line-height:1.6; margin-bottom:18px;}
+  .review-author{font-family:'Space Mono',monospace; font-size:12px; color:var(--warm-grey); text-transform:uppercase; letter-spacing:.05em;}
+
+  /* ===== Contact / Footer ===== */
+  .contact{background:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px;}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr; gap:44px;} }
+  .info-row{display:flex; justify-content:space-between; padding:20px 0; border-bottom:1px solid var(--line-soft); gap:20px;}
+  .info-row:first-child{border-top:1px solid var(--line-soft);}
+  .info-label{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--warm-grey); flex:none; padding-top:2px;}
+  .info-val{font-weight:400; font-size:17px; text-align:right;}
+  .info-val a:hover{color:var(--ember);}
+  .map-box{position:relative; aspect-ratio:1/1; background:var(--line-soft); overflow:hidden;}
+  .map-box iframe{width:100%; height:100%; border:0; filter:grayscale(.4) contrast(1.05);}
+
+  footer{background:var(--ink); color:var(--paper); padding:56px 32px 32px 58px;}
+  @media (max-width:768px){ footer{padding:48px 20px 26px;} }
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; gap:30px; flex-wrap:wrap; padding-bottom:40px; border-bottom:1px solid rgba(250,248,243,.14);}
+  .footer-logo{font-weight:900; font-size:30px;}
+  .footer-logo em{color:var(--ember); font-style:normal;}
+  .footer-links{display:flex; gap:34px; flex-wrap:wrap;}
+  .footer-links a{font-family:'Space Mono',monospace; font-size:12.5px; letter-spacing:.05em;}
+  .footer-links a:hover{color:var(--ember);}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-family:'Space Mono',monospace; font-size:11px; color:var(--grey-on-dark); gap:14px; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<div class="spine"><span>STALLA — DAL 2004 — TABIALÀ — CAPPELLA MAGGIORE — FORNO A LEGNA — GRIGLIERIA —</span></div>
+
+<header>
+  <div class="logo">TABI<em>A</em>LÀ</div>
+  <nav>
+    <ul>
+      <li><a href="#storia">Storia</a></li>
+      <li><a href="#menu">Menù</a></li>
+      <li><a href="#eventi">Eventi</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+  <div class="nav-phone">
+    <a href="tel:+390438580899">0438 580899</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:140px;">
+  <div class="hero-eyebrow">Cappella Maggiore · Via Mescolino 6/B · dal 2004</div>
+  <h1 class="hero-title">
+    Fuoco<br>vero.<br>
+    <span class="light">Pizza, griglia e cucina di casa in un'ex stalla.</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Forno a legna, brace di corbezzolo e ricette venete curate personalmente da Fabrizio. Un vecchio tabià trasformato in uno dei locali più riconoscibili del territorio.</p>
+    <div class="hero-cta">
+      <a href="tel:+390438580899" class="btn solid">→ Prenota un tavolo</a>
+      <a href="#menu" class="btn ghost">Vedi il menù</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- SLIDER -->
+<section class="slider-section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Il locale</div>
+      <h2 class="section-title">Dentro il<br>tabià</h2>
+    </div>
+  </div>
+  <div class="slider" id="slider">
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=80" alt="Interno rustico del ristorante Tabialà">
+      <div class="slide-overlay">
+        <div class="slide-caption"><span class="num">01</span>La sala — travi originali e tetto a vista</div>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=1800&q=80" alt="Forno a legna">
+      <div class="slide-overlay">
+        <div class="slide-caption"><span class="num">02</span>Il forno a legna — cottura lenta, impasto ai cereali</div>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=80" alt="Pizza cotta nel forno a legna">
+      <div class="slide-overlay">
+        <div class="slide-caption"><span class="num">03</span>Pizza gourmet — farine speciali, lunga lievitazione</div>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80" alt="Griglia di carne alla brace">
+      <div class="slide-overlay">
+        <div class="slide-caption"><span class="num">04</span>La griglieria — brace di corbezzolo</div>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=80" alt="Tavolo apparecchiato con vino">
+      <div class="slide-overlay">
+        <div class="slide-caption"><span class="num">05</span>La tavola — vini locali selezionati</div>
+      </div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <div class="slider-dots" id="dots"></div>
+    <div class="slider-arrows">
+      <button class="arrow-btn" id="prevBtn" aria-label="Foto precedente">←</button>
+      <button class="arrow-btn" id="nextBtn" aria-label="Foto successiva">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- STORIA -->
+<section id="storia">
+  <div class="story-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:18px;">La storia</div>
+      <p class="story-lead">I ruderi di una vecchia stalla, messi a norma e trasformati in uno dei locali più riconoscibili del territorio.</p>
+      <p class="story-body">Il <strong>Tabialà</strong> nasce nel <strong>2004</strong> dalla ristrutturazione di un antico tabià della zona. Parte della struttura originale è rimasta intatta: le travi in legno, le staccionate, gli utensili — e al centro della sala scende ancora il tetto originario, con tanto di tegole e grondaia.</p>
+      <p class="story-body" style="margin-top:16px;">La cucina è curata personalmente dal titolare <strong>Fabrizio</strong>, con ingredienti stagionali e materie prime del territorio: dalla lepre in salmì alle trofie alle ortiche, dal pesce fresco del venerdì alla pizza a lunga lievitazione con farine speciali.</p>
+      <div class="story-stats">
+        <div>
+          <div class="stat-num">4.2</div>
+          <div class="stat-label">Rating Google</div>
+        </div>
+        <div>
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Anni di attività</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Forno a legna</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?auto=format&fit=crop&w=1000&q=80" alt="Pizza artigianale Tabialà">
+      <div class="story-img-tag">Dal 2004 — Cappella Maggiore</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="padding-left:0; padding-right:0;">
+  <div class="section-head" style="padding:0 32px 0 58px;">
+    <div>
+      <div class="eyebrow">Le specialità</div>
+      <h2 class="section-title">Cosa si<br>mangia</h2>
+    </div>
+    <p class="hero-desc" style="max-width:340px;">Una selezione dal menù. Ogni mese una pizza gourmet dedicata ai prodotti di stagione. Gluten free su richiesta.</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-col">
+      <div class="menu-col-title">Pizza</div>
+      <div class="menu-col-sub">Forno a legna · farine speciali</div>
+      <div class="menu-item"><span>Margherita — pomodoro, fiordilatte, basilico</span><span class="price">€7</span></div>
+      <div class="menu-item"><span>Tabialà — speck, radicchio, gorgonzola, noci</span><span class="price">€11</span></div>
+      <div class="menu-item"><span>Pizza arrotolata farcita</span><span class="price">€10</span></div>
+      <div class="menu-item"><span>Pizza del mese — gourmet stagionale</span><span class="price">€13</span></div>
+      <div class="menu-item"><span>Impasto integrale gluten free</span><span class="price">+€2</span></div>
+    </div>
+    <div class="menu-col">
+      <div class="menu-col-title">Griglieria</div>
+      <div class="menu-col-sub">Brace di corbezzolo</div>
+      <div class="menu-item"><span>Tagliata di manzo</span><span class="price">€19</span></div>
+      <div class="menu-item"><span>Costata alla brace</span><span class="price">€22</span></div>
+      <div class="menu-item"><span>Filetto di manzo</span><span class="price">€24</span></div>
+      <div class="menu-item"><span>Maialino iberico</span><span class="price">€20</span></div>
+      <div class="menu-item"><span>Carpaccio di angus affumicato</span><span class="price">€14</span></div>
+    </div>
+    <div class="menu-col">
+      <div class="menu-col-title">Cucina tipica</div>
+      <div class="menu-col-sub">Ricette venete · Fabrizio</div>
+      <div class="menu-item"><span>Lepre in salmì</span><span class="price">€16</span></div>
+      <div class="menu-item"><span>Trofie alle ortiche</span><span class="price">€12</span></div>
+      <div class="menu-item"><span>Crespelle con schioppettino</span><span class="price">€13</span></div>
+      <div class="menu-item"><span>Crostini misti di stagione</span><span class="price">€9</span></div>
+      <div class="menu-item"><span>Pesce fresco — venerdì / su prenotazione</span><span class="price">S.Q.</span></div>
+    </div>
+  </div>
+  <p class="menu-note" style="padding:0 58px;">Menù indicativo, i piatti variano in base alla stagione e alla disponibilità del giorno. Prezzi a titolo esemplificativo.</p>
+</section>
+
+<!-- EVENTI -->
+<section id="eventi" class="events">
+  <div class="events-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:18px;">Serate ed eventi</div>
+      <p class="events-lead">Aperitivi con DJ set, cene aziendali, cerimonie. <span class="light">Il Tabialà cambia volto dopo cena.</span></p>
+    </div>
+    <div class="events-list reveal">
+      <div class="li"><span class="tag mono">APERITIVO</span><span class="txt">DJ set, birra artigianale e pizza gourmet</span></div>
+      <div class="li"><span class="tag mono">GRUPPI</span><span class="txt">Compleanni, cene tra amici, comitive</span></div>
+      <div class="li"><span class="tag mono">AZIENDE</span><span class="txt">Cene e pranzi di lavoro su misura</span></div>
+      <div class="li"><span class="tag mono">CERIMONIE</span><span class="txt">Eventi privati in location rustica e curata</span></div>
+      <div class="li"><span class="tag mono">ASPORTO</span><span class="txt">Pizza da asporto, prenotazione telefonica</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENSIONI -->
+<section id="recensioni">
+  <div class="reviews-top">
+    <div class="rating-big">4.2</div>
+    <p class="rating-meta">Valutazione media aggregata da Google, TripAdvisor e Restaurant Guru, su centinaia di recensioni.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <p class="review-quote">"Locale molto curato e accogliente, sia per coppie che per famiglie. Menù pizza ampio e carne scelta direttamente al banco."</p>
+      <div class="review-author">Cliente · Sluurpy</div>
+    </div>
+    <div class="review-card reveal">
+      <p class="review-quote">"Il locale è molto bello, tutto rustico in legno e ben curato. Personale gentile ed efficiente, tanto spazio anche all'aperto."</p>
+      <div class="review-author">Cliente · Pagine Bianche</div>
+    </div>
+    <div class="review-card reveal">
+      <p class="review-quote">"Prezzi nella media per la qualità offerta. Pizza cotta nel forno a legna, servizio veloce anche nelle serate piene."</p>
+      <div class="review-author">Cliente · Google</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti" class="contact">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Contatti</div>
+      <h2 class="section-title">Ti aspettiamo<br>al tabià</h2>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="info-row"><span class="info-label">Indirizzo</span><span class="info-val">Via Mescolino, 6/B<br>31012 Cappella Maggiore (TV)</span></div>
+      <div class="info-row"><span class="info-label">Telefono</span><span class="info-val"><a href="tel:+390438580899">0438 580899</a></span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val"><a href="mailto:info@ristorantetabiala.com">info@ristorantetabiala.com</a></span></div>
+      <div class="info-row"><span class="info-label">Pranzo</span><span class="info-val">12:00 – 14:30</span></div>
+      <div class="info-row"><span class="info-label">Cena</span><span class="info-val">19:00 – 23:00</span></div>
+      <div class="info-row"><span class="info-label">Chiusura</span><span class="info-val">Verificare telefonicamente</span></div>
+      <div style="margin-top:36px;">
+        <a href="tel:+390438580899" class="btn solid">→ Chiama per prenotare</a>
+      </div>
+    </div>
+    <div class="map-box reveal">
+      <iframe src="https://maps.google.com/maps?q=Via%20Mescolino%206B%2C%2031012%20Cappella%20Maggiore%20TV&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Mappa Tabialà"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">TABI<em>A</em>LÀ</div>
+    <div class="footer-links">
+      <a href="#storia">Storia</a>
+      <a href="#menu">Menù</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#contatti">Contatti</a>
+      <a href="tel:+390438580899">0438 580899</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ristorante Pizzeria Griglieria Tabialà — Via Mescolino 6/B, Cappella Maggiore (TV)</span>
+    <span>Sito di prova — realizzato con Claude</span>
+  </div>
+</footer>
+
+<script>
+  // Slider
+  (function(){
+    const slides = document.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('dots');
+    let current = 0;
+    let timer;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function goTo(i){
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+    function next(){ goTo(current + 1); }
+    function prev(){ goTo(current - 1); }
+
+    document.getElementById('nextBtn').addEventListener('click', () => { next(); restart(); });
+    document.getElementById('prevBtn').addEventListener('click', () => { prev(); restart(); });
+
+    function start(){
+      if (reduced) return;
+      timer = setInterval(next, 4800);
+    }
+    function restart(){
+      clearInterval(timer);
+      start();
+    }
+    const sliderEl = document.getElementById('slider');
+    sliderEl.addEventListener('mouseenter', () => clearInterval(timer));
+    sliderEl.addEventListener('mouseleave', start);
+    start();
+  })();
+
+  // Scroll reveal
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+
+</body>
+</html>
